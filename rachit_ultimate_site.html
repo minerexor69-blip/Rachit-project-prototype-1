@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachit's Ultimate Neon Website</title>
+
+<style>
+/* ===== GLOBAL RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:black;color:white;overflow-x:hidden;}
+
+/* ===== VIDEO BACKGROUND ===== */
+#bg-video{position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:-10;filter:brightness(0.4) saturate(1.6);}
+
+/* ===== SECTIONS ===== */
+.section{display:none;animation:fadeIn 0.5s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== BUTTONS ===== */
+.button{background:rgba(0,120,255,0.3);padding:18px 45px;border-radius:15px;font-size:1.7rem;color:cyan;border:2px solid cyan;text-shadow:0 0 12px cyan;box-shadow:0 0 20px cyan inset,0 0 30px cyan;cursor:pointer;transition:.25s;margin:20px;}
+.button:hover{transform:scale(1.1);box-shadow:0 0 35px cyan inset,0 0 50px cyan;}
+.game-btn{width:75%;padding:18px;background:rgba(0,0,40,0.7);margin:15px auto;border-radius:13px;border:2px solid #00eaff;color:#00eaff;font-size:1.5rem;text-shadow:0 0 10px #00eaff;cursor:pointer;transition:.25s;}
+.game-btn:hover{background:#00eaff;color:black;transform:scale(1.05);box-shadow:0 0 30px #00eaff;}
+.tap-btn{margin-top:40px;padding:35px 50px;background:cyan;border:none;border-radius:15px;font-size:2rem;color:black;box-shadow:0 0 50px cyan;cursor:pointer;}
+.tap-btn:active{transform:scale(0.9);}
+
+/* ===== TITLE ===== */
+.title{margin-top:100px;font-size:3.5rem;font-weight:bold;color:cyan;text-shadow:0 0 25px cyan;}
+
+/* ===== POPUP ===== */
+.popup{position:fixed;inset:0;backdrop-filter:blur(10px);background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;}
+.popup-card{background:rgba(0,0,20,0.8);padding:40px;border-radius:20px;border:3px solid cyan;text-shadow:0 0 12px cyan;box-shadow:0 0 40px cyan;text-align:center;}
+
+/* ===== TIC TAC TOE ===== */
+#ttt table{border-collapse:collapse;margin:20px auto;}
+#ttt td{width:80px;height:80px;text-align:center;vertical-align:middle;font-size:3rem;border:2px solid #00eaff;cursor:pointer;transition:.2s;}
+#ttt td:hover{background:rgba(0,255,255,0.2);}
+</style>
+</head>
+
+<body>
+<!-- ===== VIDEO BACKGROUND ===== -->
+<video autoplay loop muted id="bg-video">
+<source src="https://assets.mixkit.co/videos/preview/mixkit-rotating-neon-lights-11807-large.mp4" type="video/mp4">
+</video>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="section" style="display:block;">
+<h1 class="title">What do you want to do?</h1>
+<button class="button" onclick="openSection('games')">🎮 Games</button>
+<button class="button" onclick="openPopup()">🚧 Coming Soon</button>
+</div>
+
+<!-- ===== GAMES MENU ===== -->
+<div id="games" class="section">
+<h1 class="title">Select a Game</h1>
+<button class="game-btn" onclick="openSection('game1')">Game 1 - Tap Game</button>
+<button class="game-btn" onclick="openSection('game2')">Game 2 - Reaction Timer</button>
+<button class="game-btn" onclick="openSection('game3')">Game 3 - Guess Number</button>
+<button class="game-btn" onclick="openSection('game4')">Game 4 - Tic Tac Toe (AI)</button>
+<button class="game-btn" onclick="openSection('game5')">Game 5 - Tap Speed</button>
+<button class="game-btn" onclick="openSection('game6')">Game 6 - Memory Game</button>
+<button class="game-btn" onclick="openSection('game7')">Game 7 - Catch the Dot</button>
+<button class="game-btn" onclick="openSection('game8')">Game 8 - Reaction 2</button>
+<button class="game-btn" onclick="openSection('game9')">Game 9 - Quick Math</button>
+<button class="game-btn" onclick="openSection('game10')">Game 10 - Reflex Tap</button>
+<br><br>
+<button class="button" onclick="openSection('home')">⬅ Back</button>
+</div>
+
+<!-- ===== GAMES 1–10 ===== -->
+<div id="game1" class="section">
+<h1>Tap the Button!</h1>
+<h2 id="score1">Score: 0</h2>
+<button class="tap-btn" ontouchstart="tap1()" onclick="tap1()">TAP</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game2" class="section">
+<h1>Reaction Timer</h1>
+<h2 id="msg2">Wait...</h2>
+<div id="box2" style="width:80%;height:200px;margin:40px auto;background:red;border-radius:12px;"></div>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game3" class="section">
+<h1>Guess the Number (1–10)</h1>
+<input id="guess" type="number" min="1" max="10" style="margin-top:20px;padding:10px;font-size:1.2rem;">
+<br><br>
+<button class="button" onclick="guessNum()">Check</button>
+<h2 id="result3"></h2>
+<br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game4" class="section">
+<h1>Tic Tac Toe (AI)</h1>
+<div id="ttt">
+<table>
+<tr><td onclick="tttPlay(this,0)"></td><td onclick="tttPlay(this,1)"></td><td onclick="tttPlay(this,2)"></td></tr>
+<tr><td onclick="tttPlay(this,3)"></td><td onclick="tttPlay(this,4)"></td><td onclick="tttPlay(this,5)"></td></tr>
+<tr><td onclick="tttPlay(this,6)"></td><td onclick="tttPlay(this,7)"></td><td onclick="tttPlay(this,8)"></td></tr>
+</table>
+<h2 id="ttt-msg"></h2>
+</div>
+<button class="button" onclick="resetTTT()">Restart</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game5" class="section">
+<h1>Tap Speed</h1>
+<h2 id="score5">Score: 0</h2>
+<button class="tap-btn" ontouchstart="tap5()" onclick="tap5()">TAP FAST!</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game6" class="section">
+<h1>Memory Game</h1>
+<p>Remember the pattern!</p>
+<div id="memory-grid" style="display:flex;flex-wrap:wrap;width:300px;margin:20px auto;"></div>
+<h2 id="memory-msg"></h2>
+<button class="button" onclick="startMemory()">Restart</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game7" class="section">
+<h1>Catch the Dot</h1>
+<div id="catch-area" style="width:300px;height:300px;background:#111;margin:20px auto;position:relative;"></div>
+<h2 id="catch-score">Score: 0</h2>
+<button class="button" onclick="startCatch()">Restart</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game8" class="section">
+<h1>Reaction 2</h1>
+<h2 id="msg8">Wait...</h2>
+<div id="box8" style="width:80%;height:200px;margin:40px auto;background:red;border-radius:12px;"></div>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game9" class="section">
+<h1>Quick Math Quiz</h1>
+<h2 id="math-question"></h2>
+<input type="number" id="math-answer" style="margin-top:20px;padding:10px;font-size:1.2rem;">
+<br><br>
+<button class="button" onclick="checkMath()">Submit</button>
+<h2 id="math-result"></h2>
+<br>
+<button class="button" onclick="startMath()">Restart</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<div id="game10" class="section">
+<h1>Reflex Tap</h1>
+<h2 id="score10">Score: 0</h2>
+<button class="tap-btn" ontouchstart="tap10()" onclick="tap10()">TAP ON TIME!</button>
+<br><br>
+<button class="button" onclick="openSection('games')">⬅ Back</button>
+</div>
+
+<!-- ===== POPUP ===== -->
+<div class="popup" id="popup">
+<div class="popup-card">
+<h2 style="color: cyan;">Developer Rachit is working on it!</h2>
+<br>
+<button class="button" onclick="closePopup()">OK</button>
+</div>
+</div>
+
+<!-- ===== SOUNDS ===== -->
+<audio id="click-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_97e974b9e2.mp3"></audio>
+<audio id="success-sound" src="https://cdn.pixabay.com/audio/2021/08/04/audio_7e46727ec5.mp3"></audio>
+<audio id="error-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_f8ce036417.mp3"></audio>
+
+<script>
+// ===== NAVIGATION =====
+function openSection(id){document.querySelectorAll(".section").forEach(s=>s.style.display="none");document.getElementById(id).style.display="block";playClick();}
+function openPopup(){document.getElementById("popup").style.display="flex";playClick();}
+function closePopup(){document.getElementById("popup").style.display="none";playClick();}
+
+// ===== SOUND =====
+function playClick(){document.getElementById("click-sound").play();}
+function playSuccess(){document.getElementById("success-sound").play();}
+function playError(){document.getElementById("error-sound").play();}
+
+// ===== GAME 1 =====
+let score1=0; function tap1(){score1++;document.getElementById("score1").innerHTML="Score: "+score1;playSuccess();}
+
+// ===== GAME 2 =====
+let canTap2=false,start2;
+setTimeout(()=>{document.getElementById("box2").style.background="lime";document.getElementById("msg2").innerHTML="TAP!";canTap2=true;start2=performance.now();},Math.random()*3000+1000);
+document.getElementById("box2").onclick=()=>{if(canTap2){let t=Math.floor(performance.now()-start2);document.getElementById("msg2").innerHTML="Time: "+t+"ms";playSuccess();}}
+
+// ===== GAME 3 =====
+let secret=Math.floor(Math.random()*10)+1;
+function guessNum(){let g=Number(document.getElementById("guess").value);if(g===secret){document.getElementById("result3").innerHTML="Correct!";playSuccess();}else{document.getElementById("result3").innerHTML="Wrong! Try again.";playError();}}
+
+// ===== GAME 4 =====
+let tttBoard=Array(9).fill("");let tttTurn="X";function tttPlay(cell,i){if(tttBoard[i]!=="")return;tttBoard[i]=tttTurn;cell.innerHTML=tttTurn;if(checkTTT(tttTurn)){document.getElementById("ttt-msg").innerHTML=tttTurn+" Wins!";playSuccess();}tttTurn=tttTurn==="X"?"O":"X";tttAI();}
+function checkTTT(p){return([0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]).some(a=>a.every(i=>tttBoard[i]===p));}
+function tttAI(){let empty=tttBoard.map((v,i)=>v===""?i:-1).filter(v=>v!==-1);if(empty.length===0)return;let move=empty[Math.floor(Math.random()*empty.length)];tttBoard[move]="O";document.querySelectorAll("#ttt td")[move].innerHTML="O";if(checkTTT("O")){document.getElementById("ttt-msg").innerHTML="O Wins!";playError();}}
+
+// ===== RESET TTT =====
+function resetTTT(){tttBoard=Array(9).fill("");tttTurn="X";document.querySelectorAll("#ttt td").forEach(c=>c.innerHTML="");document.getElementById("ttt-msg").innerHTML="";}
+
+// ===== GAME 5 =====
+let score5=0;function tap5(){score5++;document.getElementById("score5").innerHTML="Score: "+score5;}
+
+// ===== GAME 6 MEMORY =====
+let memorySeq=[],memoryPlayer=[];
+function startMemory(){memorySeq=[];memoryPlayer=[];document.getElementById("memory-grid").innerHTML="";let colors=["red","blue","lime","yellow"];for(let i=0;i<4;i++){let div=document.createElement("div");div.style.width="60px";div.style.height="60px";div.style.margin="5px";div.style.background=colors[Math.floor(Math.random()*colors.length)];document.getElementById("memory-grid").appendChild(div);memorySeq.push(div.style.background);}} 
+startMemory();
+
+// ===== GAME 7 CATCH DOT =====
+let catchScore=0;let catchInterval;function startCatch(){catchScore=0;document.getElementById("catch-score").innerHTML="Score: 0";let area=document.getElementById("catch-area");area.innerHTML="";let dot=document.createElement("div");dot.style.width="30px";dot.style.height="30px";dot.style.background="cyan";dot.style.borderRadius="50%";dot.style.position="absolute";dot.style.top="0px";dot.style.left="0px";area.appendChild(dot);catchInterval=setInterval(()=>{dot.style.top=Math.random()*270+"px";dot.style.left=Math.random()*270+"px";},800);dot.onclick=()=>{catchScore++;document.getElementById("catch-score").innerHTML="Score: "+catchScore;playSuccess();};}
+
+// ===== GAME 8 =====
+let canTap8=false,start8;
+setTimeout(()=>{document.getElementById("box8").style.background="lime";document.getElementById("msg8").innerHTML="TAP!";canTap8=true;start8=performance.now();},Math.random()*3000+1000);
+document.getElementById("box8").onclick=()=>{if(canTap8){let t=Math.floor(performance.now()-start8);document.getElementById("msg8").innerHTML="Time: "+t+"ms";playSuccess();}}
+
+// ===== GAME 9 MATH =====
+let currentAnswer=0;
+function startMath(){let a=Math.floor(Math.random()*10)+1;let b=Math.floor(Math.random()*10)+1;currentAnswer=a+b;document.getElementById("math-question").innerHTML=a+" + "+b;}
+startMath();
+function checkMath(){let ans=Number(document.getElementById("math-answer").value);if(ans===currentAnswer){document.getElementById("math-result").innerHTML="Correct!";playSuccess();startMath();}else{document.getElementById("math-result").innerHTML="Wrong!";playError();}}
+
+// ===== GAME 10 REFLEX TAP =====
+let score10=0;function tap10(){score10++;document.getElementById("score10").innerHTML="Score: "+score10;playSuccess();}
+</script>
+</body>
+</html>
